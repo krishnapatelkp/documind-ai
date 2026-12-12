@@ -40,8 +40,9 @@ function authenticateToken(req, res, next) {
 
 async function getEmbedding(text) {
   const response = await ai.models.embedContent({
-    model: 'text-embedding-004',
+    model: 'gemini-embedding-001',
     contents: text,
+    config: { outputDimensionality: 768 },
   });
   return response.embeddings[0].values;
 }
@@ -113,6 +114,7 @@ app.post('/api/auth/login', async (req, res) => {
     res.status(500).json({ error: 'Login failed' });
   }
 });
+
 // ==================== DOCUMENT ROUTES ====================
 
 app.post('/api/documents/upload', authenticateToken, upload.single('file'), async (req, res) => {
@@ -184,7 +186,6 @@ app.post('/api/documents/upload', authenticateToken, upload.single('file'), asyn
     client.release();
   }
 });
-
 app.get('/api/documents', authenticateToken, async (req, res) => {
   try {
     const docs = await pool.query(
@@ -224,6 +225,7 @@ app.delete('/api/documents/:id', authenticateToken, async (req, res) => {
     res.status(500).json({ error: 'Failed to delete document' });
   }
 });
+
 // ==================== RAG AI CHAT ROUTES ====================
 
 app.post('/api/chat/ask', authenticateToken, async (req, res) => {
