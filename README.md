@@ -2,10 +2,6 @@
 
 **Your Documents. Organized. Searchable. Intelligent.**
 
-[![Live Demo](https://shields.io)](https://vercel.app)
-[![Backend API](https://shields.io)](https://onrender.com)
-[![PostgreSQL](https://shields.io)](https://neon.tech)
-
 **DocuMind AI** is a full-stack Retrieval-Augmented Generation (RAG) workspace built with **React.js, Node.js, Express.js, and PostgreSQL (`pgvector`)**. Upload invoices, contracts, business reports, or manufacturing SOPs, and query them in natural language with **verifiable, page-level source citations**.
 
 ---
